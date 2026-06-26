@@ -1,0 +1,968 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;900&family=Barlow+Condensed:ital,wght@0,700;0,900;1,900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#E8272A;--dark:#0D0D0F;--card:#161619;--gray:#1E1E23;
+  --light:#F5F5F5;--muted:#9999AA;--yellow:#FFD600;--green:#00D97E;
+  --border:rgba(255,255,255,0.07);
+}
+body,#root{background:var(--dark);color:var(--light);font-family:'Barlow',sans-serif;min-height:100vh}
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(13,13,15,0.95);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);padding:0 20px;display:flex;align-items:center;
+  justify-content:space-between;height:60px;gap:12px}
+.logo{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;letter-spacing:2px;
+  cursor:pointer;user-select:none;white-space:nowrap}
+.logo em{color:var(--red);font-style:normal}
+.nav-links{display:flex;gap:4px;flex-shrink:0}
+.nl{font-size:12px;font-weight:700;letter-spacing:0.8px;color:var(--muted);text-transform:uppercase;
+  cursor:pointer;padding:6px 10px;border-radius:6px;border-bottom:2px solid transparent;
+  transition:all 0.2s;white-space:nowrap}
+.nl:hover{color:#fff}
+.nl.on{color:#fff;border-bottom-color:var(--red)}
+.nav-r{display:flex;align-items:center;gap:10px}
+.srch{background:var(--gray);border:1px solid var(--border);border-radius:8px;
+  padding:7px 12px;color:#fff;font-family:'Barlow',sans-serif;font-size:13px;
+  width:160px;outline:none;transition:border 0.2s}
+.srch:focus{border-color:var(--red)}
+.cart-btn{background:var(--red);color:#fff;border:none;border-radius:8px;
+  padding:8px 16px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;gap:8px;transition:all 0.2s;white-space:nowrap}
+.cart-btn:hover{background:#c51f22;transform:scale(1.03)}
+.cc{background:#fff;color:var(--red);border-radius:50%;width:18px;height:18px;
+  font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+/* PROMO */
+.promo{background:var(--yellow);color:#000;padding:9px 20px;text-align:center;
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
+.pcode{background:#000;color:var(--yellow);border-radius:4px;padding:2px 8px;font-size:12px;letter-spacing:1px}
+.px{cursor:pointer;font-size:18px;line-height:1}
+/* PAGES */
+.page{display:none}
+.page.on{display:block}
+/* HERO */
+.hero{position:relative;overflow:hidden;min-height:500px;display:flex;align-items:center;
+  padding:52px 24px;
+  background:radial-gradient(ellipse 70% 60% at 80% 50%,rgba(232,39,42,0.18) 0%,transparent 70%),
+             var(--dark)}
+.hero-bg{position:absolute;inset:0;opacity:0.03;
+  background-image:linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px);
+  background-size:40px 40px}
+.hero-c{position:relative;z-index:2;max-width:520px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;
+  background:rgba(232,39,42,0.15);border:1px solid rgba(232,39,42,0.3);
+  border-radius:20px;padding:4px 14px;font-size:11px;font-weight:700;letter-spacing:2px;
+  color:var(--red);text-transform:uppercase;margin-bottom:20px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
+.hero-t{font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:900;line-height:0.93;
+  letter-spacing:-1px;margin-bottom:18px}
+.hero-t em{font-style:italic;color:var(--red)}
+.hero-sub{font-size:15px;color:var(--muted);line-height:1.6;margin-bottom:30px}
+.hero-btns{display:flex;gap:12px}
+.btn-r{background:var(--red);color:#fff;border:none;border-radius:10px;padding:13px 28px;
+  font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:1px;
+  cursor:pointer;transition:all 0.2s;text-transform:uppercase}
+.btn-r:hover{background:#c51f22;transform:translateY(-2px)}
+.btn-g{background:transparent;color:#fff;border:1px solid var(--border);border-radius:10px;
+  padding:13px 22px;font-family:'Barlow',sans-serif;font-size:14px;font-weight:600;
+  cursor:pointer;transition:all 0.2s}
+.btn-g:hover{border-color:rgba(255,255,255,0.3);background:rgba(255,255,255,0.05)}
+.hero-stats{display:flex;gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid var(--border)}
+.hstat-n{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;color:#fff}
+.hstat-l{font-size:12px;color:var(--muted);margin-top:2px}
+.hero-img{position:absolute;right:0;top:0;bottom:0;width:42%;display:flex;align-items:center;justify-content:center}
+.hero-circle{width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,39,42,0.2),transparent 70%);
+  display:flex;align-items:center;justify-content:center;animation:fly 4s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.hero-big{font-size:140px;filter:drop-shadow(0 0 40px rgba(232,39,42,0.4))}
+/* BRANDS */
+.brands{padding:26px 20px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.brands-lbl{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:16px}
+.brands-row{display:flex;justify-content:space-around;flex-wrap:wrap;gap:4px}
+.brand{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:900;letter-spacing:2px;
+  color:rgba(255,255,255,0.18);text-transform:uppercase;padding:6px 14px;
+  cursor:pointer;transition:color 0.2s}
+.brand:hover{color:rgba(255,255,255,0.65)}
+/* SECTION */
+.sec{padding:44px 20px}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.sec-ttl{font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:900;text-transform:uppercase}
+.sec-ttl em{color:var(--red);font-style:normal}
+.see-all{font-size:12px;font-weight:700;color:var(--red);cursor:pointer;
+  text-transform:uppercase;letter-spacing:0.5px;transition:opacity 0.2s}
+.see-all:hover{opacity:0.7}
+/* TABS */
+.tabs{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap}
+.tab{background:var(--gray);border:1px solid var(--border);border-radius:30px;padding:7px 18px;
+  font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;color:var(--muted)}
+.tab:hover{border-color:rgba(255,255,255,0.2);color:#fff}
+.tab.on{background:var(--red);border-color:var(--red);color:#fff}
+/* GRID */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;cursor:pointer;transition:all 0.25s;position:relative}
+.pcard:hover{border-color:rgba(232,39,42,0.4);transform:translateY(-4px);
+  box-shadow:0 14px 36px rgba(0,0,0,0.4)}
+.pimg{background:var(--gray);height:180px;display:flex;align-items:center;justify-content:center;
+  font-size:72px;position:relative;overflow:hidden}
+.pimg .ico{transition:transform 0.3s}
+.pcard:hover .pimg .ico{transform:scale(1.12)}
+.bdg{position:absolute;top:10px;left:10px;border-radius:5px;padding:3px 9px;
+  font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase}
+.bdg-sale{background:var(--red);color:#fff}
+.bdg-new{background:var(--green);color:#0a3320}
+.bdg-hot{background:var(--yellow);color:#4d3e00}
+.wbtn{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;
+  background:rgba(0,0,0,0.5);border:1px solid var(--border);display:flex;align-items:center;
+  justify-content:center;cursor:pointer;transition:all 0.2s;font-size:14px}
+.wbtn:hover,.wbtn.on{background:var(--red);border-color:var(--red)}
+.pinfo{padding:14px}
+.pbrand{font-size:10px;font-weight:700;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.pname{font-size:14px;font-weight:600;color:#fff;margin-bottom:7px;line-height:1.3}
+.prat{display:flex;align-items:center;gap:4px;margin-bottom:10px}
+.stars{color:var(--yellow);font-size:11px}
+.rcnt{font-size:11px;color:var(--muted)}
+.pprice{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.pcur{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:900;color:#fff}
+.pold{font-size:12px;color:var(--muted);text-decoration:line-through}
+.psave{font-size:10px;color:var(--green);font-weight:700}
+.acbtn{width:100%;background:rgba(232,39,42,0.1);border:1px solid rgba(232,39,42,0.3);
+  border-radius:7px;color:var(--red);font-family:'Barlow',sans-serif;font-size:12px;font-weight:700;
+  padding:9px;cursor:pointer;transition:all 0.2s;text-transform:uppercase;letter-spacing:0.5px}
+.acbtn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.acbtn.done{background:var(--green);border-color:var(--green);color:#0a3320}
+/* DEAL */
+.deal{margin:0 20px 44px;border-radius:18px;
+  background:linear-gradient(135deg,#1a0507 0%,var(--dark) 50%,#0a1a0f 100%);
+  border:1px solid var(--border);padding:40px 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  position:relative;overflow:hidden}
+.deal::before{content:'';position:absolute;top:-60px;left:-60px;width:220px;height:220px;
+  border-radius:50%;background:rgba(232,39,42,0.15);filter:blur(60px);pointer-events:none}
+.deal-c{position:relative;z-index:2}
+.dtag{display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:4px;margin-bottom:14px}
+.dtitl{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:900;line-height:1;margin-bottom:10px}
+.dtitl em{font-style:italic;color:var(--yellow)}
+.dsub{color:var(--muted);font-size:14px;margin-bottom:22px}
+.dtimer{display:flex;gap:12px;margin-bottom:22px}
+.tblk{background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;
+  padding:10px 16px;text-align:center;min-width:58px}
+.tnum{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:#fff;line-height:1}
+.tlbl{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.deal-prods{display:flex;gap:14px;position:relative;z-index:2}
+.dcard{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:18px;text-align:center;width:140px;cursor:pointer;transition:all 0.2s}
+.dcard:hover{border-color:rgba(232,39,42,0.5);transform:scale(1.04)}
+.dcard:hover .addFromDeal{background:var(--red);color:#fff;border-color:var(--red)}
+.demi{font-size:46px;display:block;margin-bottom:8px}
+.dname{font-size:12px;font-weight:600;color:#fff;margin-bottom:6px;line-height:1.3}
+.dnew{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:900;color:var(--red)}
+.dold{font-size:12px;color:var(--muted);text-decoration:line-through}
+.addFromDeal{width:100%;margin-top:10px;background:rgba(232,39,42,0.1);
+  border:1px solid rgba(232,39,42,0.3);border-radius:6px;color:var(--red);
+  font-size:11px;font-weight:700;padding:7px;cursor:pointer;transition:all 0.2s}
+.addFromDeal.done{background:var(--green);border-color:var(--green);color:#0a3320}
+/* REVIEWS */
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+.rstars{color:var(--yellow);font-size:13px;margin-bottom:8px}
+.rtxt{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px;font-style:italic}
+.rauth{display:flex;align-items:center;gap:8px}
+.ravatar{width:34px;height:34px;border-radius:50%;background:var(--red);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;
+  color:#fff;flex-shrink:0}
+.rname{font-size:13px;font-weight:600;color:#fff}
+.rmeta{font-size:11px;color:var(--muted)}
+/* FEATURES */
+.frow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fcard{background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:22px 16px;text-align:center}
+.fico{font-size:32px;margin-bottom:10px;display:block}
+.fttl{font-size:13px;font-weight:700;color:#fff;margin-bottom:5px}
+.fdsc{font-size:11px;color:var(--muted);line-height:1.5}
+/* CART OVERLAY */
+.cov{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:200;display:none;
+  align-items:flex-start;justify-content:flex-end}
+.cov.on{display:flex}
+.cpanel{background:var(--card);width:370px;height:100vh;overflow-y:auto;
+  padding:22px;border-left:1px solid var(--border);animation:slideIn 0.3s ease}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.chdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.cttl{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;text-transform:uppercase}
+.xbtn{background:var(--gray);border:1px solid var(--border);border-radius:7px;
+  width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:15px;color:#fff;transition:all 0.2s}
+.xbtn:hover{background:var(--red);border-color:var(--red)}
+.citem{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.ciimg{font-size:38px;width:56px;height:56px;background:var(--gray);border-radius:9px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cii{flex:1}
+.cin{font-size:13px;font-weight:600;color:#fff;margin-bottom:3px}
+.cib{font-size:10px;color:var(--red);font-weight:700;letter-spacing:0.5px;margin-bottom:7px}
+.cirow{display:flex;align-items:center;justify-content:space-between}
+.qc{display:flex;align-items:center;gap:8px}
+.qbtn{background:var(--gray);border:1px solid var(--border);border-radius:5px;
+  width:24px;height:24px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:13px;color:#fff;font-weight:700;transition:all 0.2s}
+.qbtn:hover{background:var(--red);border-color:var(--red)}
+.qn{font-size:13px;font-weight:700;color:#fff;min-width:18px;text-align:center}
+.cip{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:900;color:#fff}
+.cempty{text-align:center;padding:50px 16px;color:var(--muted)}
+.cfoot{margin-top:20px}
+.cinp{background:var(--gray);border:1px solid var(--border);border-radius:7px;
+  padding:9px 12px;color:#fff;font-family:'Barlow',sans-serif;font-size:12px;outline:none;
+  transition:border 0.2s;flex:1}
+.cinp:focus{border-color:var(--red)}
+.capply{background:var(--gray);border:1px solid var(--border);border-radius:7px;
+  padding:9px 14px;color:#fff;font-size:12px;font-weight:700;cursor:pointer;
+  transition:all 0.2s;white-space:nowrap}
+.capply:hover{background:var(--red);border-color:var(--red)}
+.ctrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ctlbl{font-size:13px;color:var(--muted)}
+.ctval{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;color:#fff}
+.chkbtn{width:100%;background:var(--red);color:#fff;border:none;border-radius:10px;
+  padding:14px;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;margin-top:14px}
+.chkbtn:hover{background:#c51f22;transform:translateY(-1px)}
+/* WISHLIST MODAL */
+.wmod{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:300;display:none;
+  align-items:center;justify-content:center}
+.wmod.on{display:flex}
+.wpanel{background:var(--card);border:1px solid var(--border);border-radius:18px;
+  width:90%;max-width:520px;max-height:80vh;overflow-y:auto;padding:26px}
+/* PRODUCT MODAL */
+.pmod{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:300;display:none;
+  align-items:center;justify-content:center;padding:16px}
+.pmod.on{display:flex}
+.ppanel{background:var(--card);border:1px solid var(--border);border-radius:18px;
+  width:100%;max-width:600px;max-height:90vh;overflow-y:auto;padding:28px;position:relative}
+/* CHECKOUT MODAL */
+.omod{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:400;display:none;
+  align-items:center;justify-content:center;padding:16px}
+.omod.on{display:flex}
+.opanel{background:var(--card);border:1px solid var(--border);border-radius:18px;
+  width:100%;max-width:480px;padding:32px;text-align:center}
+/* SALE HERO */
+.sale-hero{background:linear-gradient(135deg,#2a0002,var(--dark));
+  padding:44px 20px;text-align:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.sale-hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%,rgba(232,39,42,0.2),transparent 70%);pointer-events:none}
+.sale-hero>*{position:relative;z-index:2}
+/* ABOUT */
+.about-wrap{padding:52px 20px;max-width:820px;margin:0 auto}
+/* FOOTER */
+.foot{background:var(--card);border-top:1px solid var(--border);padding:44px 20px 20px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px}
+.fdesc{font-size:13px;color:var(--muted);line-height:1.6;margin:10px 0 16px}
+.soc{display:flex;gap:8px}
+.sbtn{width:34px;height:34px;border-radius:7px;background:var(--gray);
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all 0.2s;font-size:14px}
+.sbtn:hover{background:var(--red);border-color:var(--red)}
+.fh4{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.flinks{display:flex;flex-direction:column;gap:9px}
+.fl{font-size:13px;color:var(--muted);cursor:pointer;transition:color 0.2s}
+.fl:hover{color:#fff}
+.fbot{border-top:1px solid var(--border);padding-top:16px;display:flex;
+  align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
+/* SEARCH */
+.no-res{text-align:center;padding:60px 20px;color:var(--muted);font-size:15px}
+/* NOTIFY TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--green);color:#0a3320;
+  border-radius:10px;padding:12px 20px;font-weight:700;font-size:14px;z-index:999;
+  display:none;animation:toastIn 0.3s ease}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+/* SIZE SELECTOR */
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.sz{background:var(--gray);border:1px solid var(--border);border-radius:6px;
+  width:40px;height:36px;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;color:var(--muted)}
+.sz:hover{border-color:rgba(255,255,255,0.3);color:#fff}
+.sz.on{background:var(--red);border-color:var(--red);color:#fff}
+/* COUPON MSG */
+.cmsg{font-size:12px;margin-top:6px;font-weight:600}
+.cmsg.ok{color:var(--green)}
+.cmsg.err{color:var(--red)}
+</style>
+
+<div id="root">
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- PROMO BAR -->
+<div class="promo" id="promo">
+  <span>⚡</span>
+  Літній розпродаж! Знижки до <strong>50%</strong> — промокод
+  <span class="pcode">APEX50</span>
+  Тільки до кінця місяця!
+  <span class="px" onclick="document.getElementById('promo').style.display='none'" title="Закрити">✕</span>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo" onclick="goTo('home')">⚡ APEX<em>SPORT</em></div>
+  <div class="nav-links">
+    <span class="nl on" data-page="home" onclick="goTo('home');setNav(this)">Головна</span>
+    <span class="nl" data-page="catalog" onclick="goTo('catalog');setNav(this)">Каталог</span>
+    <span class="nl" data-page="sale" onclick="goTo('sale');setNav(this)">Розпродаж 🔥</span>
+    <span class="nl" data-page="wishlist" onclick="goTo('wishlist');setNav(this)">Вибране ♡</span>
+    <span class="nl" data-page="about" onclick="goTo('about');setNav(this)">Про нас</span>
+  </div>
+  <div class="nav-r">
+    <input class="srch" id="srch" type="text" placeholder="🔍 Пошук..." oninput="doSearch(this.value)" onfocus="if(this.value)doSearch(this.value)">
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Кошик <span class="cc" id="cc">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page on" id="page-home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-c">
+      <div class="eyebrow"><div class="dot"></div> Новий сезон 2025</div>
+      <h1 class="hero-t">ТВІЙ<br><em>ПЕРШИЙ КРОК</em><br>ДО ПЕРЕМОГИ</h1>
+      <p class="hero-sub">Професійне спорядження для чемпіонів. Від тренувань до змагань — ми з тобою.</p>
+      <div class="hero-btns">
+        <button class="btn-r" onclick="goTo('catalog');setNavByName('catalog')">Дивитись каталог</button>
+        <button class="btn-g" onclick="goTo('sale');setNavByName('sale')">Акції та знижки →</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hstat-n">2 400+</div><div class="hstat-l">Товарів</div></div>
+        <div><div class="hstat-n">58 000</div><div class="hstat-l">Клієнтів</div></div>
+        <div><div class="hstat-n">4.9 ★</div><div class="hstat-l">Рейтинг</div></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <div class="hero-circle"><span class="hero-big">🏋️</span></div>
+    </div>
+  </section>
+
+  <div class="brands">
+    <div class="brands-lbl">Офіційний дистриб'ютор</div>
+    <div class="brands-row">
+      <span class="brand">Nike</span><span class="brand">Adidas</span>
+      <span class="brand">Under Armour</span><span class="brand">Puma</span>
+      <span class="brand">Reebok</span><span class="brand">Asics</span><span class="brand">Speedo</span>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="sec-hdr">
+      <div class="sec-ttl">Популярне <em>зараз</em></div>
+      <span class="see-all" onclick="goTo('catalog');setNavByName('catalog')">Всі товари →</span>
+    </div>
+    <div class="tabs" id="home-tabs">
+      <button class="tab on" onclick="homeFilter('all',this)">🏠 Всі</button>
+      <button class="tab" onclick="homeFilter('run',this)">🏃 Біг</button>
+      <button class="tab" onclick="homeFilter('gym',this)">🏋️ Зал</button>
+      <button class="tab" onclick="homeFilter('ball',this)">⚽ М'ячеві</button>
+      <button class="tab" onclick="homeFilter('swim',this)">🏊 Плавання</button>
+    </div>
+    <div class="pgrid" id="home-grid"></div>
+  </section>
+
+  <!-- DEAL -->
+  <div class="deal">
+    <div class="deal-c">
+      <div class="dtag">⚡ Топ-пропозиція дня</div>
+      <div class="dtitl">ДО <em>-50%</em><br>НА ВЗУТТЯ</div>
+      <p class="dsub">Тільки сьогодні — найкращі кросівки за найкращими цінами</p>
+      <div class="dtimer">
+        <div class="tblk"><div class="tnum" id="th">08</div><div class="tlbl">Год</div></div>
+        <div class="tblk"><div class="tnum" id="tm">42</div><div class="tlbl">Хв</div></div>
+        <div class="tblk"><div class="tnum" id="ts">17</div><div class="tlbl">Сек</div></div>
+      </div>
+      <button class="btn-r" onclick="goTo('sale');setNavByName('sale')">Хочу знижку</button>
+    </div>
+    <div class="deal-prods">
+      <div class="dcard">
+        <span class="demi">👟</span>
+        <div class="dname">Nike Air Zoom Pegasus</div>
+        <div class="dnew">2 499 ₴</div><div class="dold">4 999 ₴</div>
+        <button class="addFromDeal" id="ddeal-1" onclick="addToCartById(1,'ddeal-1')">+ В кошик</button>
+      </div>
+      <div class="dcard">
+        <span class="demi">👟</span>
+        <div class="dname">Adidas Ultraboost 24</div>
+        <div class="dnew">3 199 ₴</div><div class="dold">5 999 ₴</div>
+        <button class="addFromDeal" id="ddeal-2" onclick="addToCartById(2,'ddeal-2')">+ В кошик</button>
+      </div>
+      <div class="dcard">
+        <span class="demi">🥾</span>
+        <div class="dname">Asics Gel-Nimbus 26</div>
+        <div class="dnew">2 899 ₴</div><div class="dold">4 200 ₴</div>
+        <button class="addFromDeal" id="ddeal-3" onclick="addToCartById(3,'ddeal-3')">+ В кошик</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="sec-ttl" style="margin-bottom:22px">Відгуки <em>клієнтів</em></div>
+    <div class="rgrid">
+      <div class="rcard"><div class="rstars">★★★★★</div><p class="rtxt">"Замовив кросівки Nike — прийшли за день! Якість на висоті, сидять ідеально."</p><div class="rauth"><div class="ravatar">АК</div><div><div class="rname">Андрій Коваль</div><div class="rmeta">Київ · Бігун</div></div></div></div>
+      <div class="rcard"><div class="rstars">★★★★★</div><p class="rtxt">"Знайшла гантелі та килимок для йоги з акцією. Зекономила майже 40%!"</p><div class="rauth"><div class="ravatar">МС</div><div><div class="rname">Марія Савченко</div><div class="rmeta">Львів · Фітнес</div></div></div></div>
+      <div class="rcard"><div class="rstars">★★★★★</div><p class="rtxt">"Купував форму для футболу. Якість Adidas перевершила очікування. Топ магазин!"</p><div class="rauth"><div class="ravatar">ДП</div><div><div class="rname">Денис Петренко</div><div class="rmeta">Харків · Футболіст</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="frow">
+      <div class="fcard"><span class="fico">🚚</span><div class="fttl">Безкоштовна доставка</div><div class="fdsc">Від 999 ₴ по всій Україні за 1–2 дні</div></div>
+      <div class="fcard"><span class="fico">🔄</span><div class="fttl">Повернення 30 днів</div><div class="fdsc">Не підійшло — повернемо без питань</div></div>
+      <div class="fcard"><span class="fico">🏅</span><div class="fttl">100% оригінал</div><div class="fdsc">Тільки сертифіковані бренди</div></div>
+      <div class="fcard"><span class="fico">💬</span><div class="fttl">Підтримка 24/7</div><div class="fdsc">В чаті, по телефону, email</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- CATALOG -->
+<div class="page" id="page-catalog">
+  <div style="padding:28px 20px 0;border-bottom:1px solid var(--border)">
+    <div class="sec-ttl" style="margin-bottom:16px">Каталог <em>товарів</em></div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+      <span style="font-size:13px;color:var(--muted)">Сортувати:</span>
+      <select id="cat-sort" onchange="renderCatalog()" style="background:var(--gray);border:1px solid var(--border);border-radius:7px;color:#fff;padding:6px 12px;font-family:'Barlow',sans-serif;font-size:13px;cursor:pointer;outline:none">
+        <option value="default">За замовчуванням</option>
+        <option value="price-asc">Ціна: від дешевих</option>
+        <option value="price-desc">Ціна: від дорогих</option>
+        <option value="rating">За рейтингом</option>
+        <option value="sale">Тільки зі знижкою</option>
+      </select>
+    </div>
+    <div class="tabs" id="cat-tabs">
+      <button class="tab on" onclick="catFilter('all',this)">🏠 Всі</button>
+      <button class="tab" onclick="catFilter('run',this)">🏃 Біг</button>
+      <button class="tab" onclick="catFilter('gym',this)">🏋️ Зал</button>
+      <button class="tab" onclick="catFilter('ball',this)">⚽ М'ячеві</button>
+      <button class="tab" onclick="catFilter('swim',this)">🏊 Плавання</button>
+      <button class="tab" onclick="catFilter('cycling',this)">🚴 Велоспорт</button>
+      <button class="tab" onclick="catFilter('tennis',this)">🎾 Теніс</button>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="pgrid" id="cat-grid"></div>
+  </div>
+</div>
+
+<!-- SALE -->
+<div class="page" id="page-sale">
+  <div class="sale-hero">
+    <div style="font-size:48px;margin-bottom:10px">🔥</div>
+    <div class="sec-ttl" style="font-size:52px;margin-bottom:10px">МЕГАРОЗПРОДАЖ</div>
+    <p style="color:var(--muted);font-size:15px;margin-bottom:20px">Знижки до 60% на сотні товарів. Поспіши — кількість обмежена!</p>
+    <div style="display:inline-flex;gap:10px;background:rgba(232,39,42,0.15);border:1px solid rgba(232,39,42,0.3);border-radius:10px;padding:10px 20px;align-items:center;flex-wrap:wrap;justify-content:center">
+      <span style="font-size:13px;color:var(--muted)">Промокод:</span>
+      <span style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;color:var(--yellow);letter-spacing:3px">APEX50</span>
+      <span style="font-size:12px;color:var(--muted)">= ще -10% на акційні товари</span>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-hdr">
+      <div class="sec-ttl">Акційні <em>товари</em></div>
+      <span id="sale-count" style="font-size:13px;color:var(--muted)"></span>
+    </div>
+    <div class="pgrid" id="sale-grid"></div>
+  </div>
+</div>
+
+<!-- WISHLIST PAGE -->
+<div class="page" id="page-wishlist">
+  <div class="sec">
+    <div class="sec-hdr">
+      <div class="sec-ttl">Вибране <em>♡</em></div>
+      <span class="see-all" onclick="clearWishlist()">Очистити все</span>
+    </div>
+    <div class="pgrid" id="wish-grid"></div>
+    <div id="wish-empty" style="display:none" class="no-res">
+      <div style="font-size:52px;margin-bottom:16px">💔</div>
+      <p>Тут поки порожньо.<br>Натисни ♡ на будь-якому товарі, щоб зберегти його.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH RESULTS -->
+<div class="page" id="page-search">
+  <div class="sec">
+    <div class="sec-hdr">
+      <div class="sec-ttl">Результати <em>пошуку</em></div>
+      <span class="see-all" onclick="clearSearch()">← Назад</span>
+    </div>
+    <p id="srch-lbl" style="color:var(--muted);font-size:14px;margin-bottom:24px"></p>
+    <div class="pgrid" id="srch-grid"></div>
+    <div id="srch-empty" style="display:none" class="no-res">
+      <div style="font-size:48px;margin-bottom:14px">🔍</div>
+      <p>Нічого не знайдено.<br>Спробуй інший запит.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="about-wrap">
+    <div class="eyebrow" style="margin-bottom:16px"><div class="dot"></div> Про компанію</div>
+    <div class="sec-ttl" style="font-size:48px;margin-bottom:20px">МИ — <em>APEX SPORT</em></div>
+    <p style="color:var(--muted);font-size:16px;line-height:1.8;margin-bottom:36px">Заснований у 2015 році, APEX SPORT — це більше ніж магазин. Це спільнота людей, які живуть спортом. Ми відбираємо тільки найкраще обладнання від топових брендів світу та доставляємо його з любов'ю і швидкістю.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:36px">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:900;color:var(--red);margin-bottom:4px">10</div>
+        <div style="font-size:13px;color:var(--muted)">Років на ринку</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:900;color:var(--red);margin-bottom:4px">58K</div>
+        <div style="font-size:13px;color:var(--muted)">Задоволених клієнтів</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:900;color:var(--red);margin-bottom:4px">25</div>
+        <div style="font-size:13px;color:var(--muted)">Міст по Україні</div>
+      </div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:30px;margin-bottom:28px">
+      <div style="font-size:20px;font-weight:700;color:#fff;margin-bottom:16px">Наша місія</div>
+      <p style="color:var(--muted);font-size:14px;line-height:1.8">Ми віримо, що кожна людина заслуговує доступ до якісного спортивного екіпірування. Від початківця, який робить перші кроки, до профі, що готується до змагань — APEX SPORT тут для вас. Наша команда з 120 ентузіастів щодня працює, щоб ви досягали своїх цілей.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px">
+        <div style="font-size:28px;margin-bottom:10px">📍</div>
+        <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:6px">Наші офіси</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6">Київ (головний), Львів, Харків, Одеса, Дніпро — і ще 20 міст по всій Україні.</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px">
+        <div style="font-size:28px;margin-bottom:10px">📞</div>
+        <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:6px">Контакти</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6">0 800 123 456 (безкоштовно)<br>info@apexsport.ua<br>Пн–Нд 08:00–22:00</div>
+      </div>
+    </div>
+    <div style="margin-top:28px;text-align:center">
+      <button class="btn-r" onclick="goTo('catalog');setNavByName('catalog')">Перейти до каталогу →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="fgrid">
+    <div>
+      <div class="logo" style="margin-bottom:10px">⚡ APEX<em>SPORT</em></div>
+      <p class="fdesc">Твій надійний партнер у світі спорту. Якість, швидкість, результат — це APEX SPORT.</p>
+      <div class="soc">
+        <div class="sbtn" title="Facebook">📘</div>
+        <div class="sbtn" title="Instagram">📸</div>
+        <div class="sbtn" title="Telegram">✈️</div>
+        <div class="sbtn" title="YouTube">▶️</div>
+      </div>
+    </div>
+    <div>
+      <div class="fh4">Магазин</div>
+      <div class="flinks">
+        <span class="fl" onclick="goTo('catalog');setNavByName('catalog')">Каталог</span>
+        <span class="fl" onclick="goTo('sale');setNavByName('sale')">Розпродаж</span>
+        <span class="fl" onclick="goTo('wishlist');setNavByName('wishlist')">Вибране</span>
+        <span class="fl">Новинки</span>
+        <span class="fl">Подарункові карти</span>
+      </div>
+    </div>
+    <div>
+      <div class="fh4">Допомога</div>
+      <div class="flinks">
+        <span class="fl">Доставка та оплата</span>
+        <span class="fl">Повернення</span>
+        <span class="fl">FAQ</span>
+        <span class="fl">Таблиця розмірів</span>
+        <span class="fl">Контакти</span>
+      </div>
+    </div>
+    <div>
+      <div class="fh4">Компанія</div>
+      <div class="flinks">
+        <span class="fl" onclick="goTo('about');setNavByName('about')">Про нас</span>
+        <span class="fl">Команда</span>
+        <span class="fl">Вакансії</span>
+        <span class="fl">Партнерам</span>
+        <span class="fl">Блог</span>
+      </div>
+    </div>
+  </div>
+  <div class="fbot">
+    <span>© 2025 APEX SPORT. Всі права захищені.</span>
+    <span>🇺🇦 Зроблено з любов'ю в Україні</span>
+  </div>
+</footer>
+
+<!-- CART OVERLAY -->
+<div class="cov" id="cov" onclick="if(event.target===this)closeCart()">
+  <div class="cpanel">
+    <div class="chdr">
+      <div class="cttl">🛒 Кошик</div>
+      <button class="xbtn" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cart-body"></div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="pmod" id="pmod" onclick="if(event.target===this)closeProd()">
+  <div class="ppanel" id="ppanel"></div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="omod" id="omod">
+  <div class="opanel" id="opanel"></div>
+</div>
+
+</div>
+
+<script>
+const PRODS=[
+  {id:1,name:'Nike Air Zoom Pegasus 41',brand:'Nike',cat:'run',e:'👟',price:3499,old:4999,badge:'sale',rating:4.9,rev:234,desc:'Легкі і швидкі — ідеальний вибір для щоденних тренувань і марафонів.',sizes:['39','40','41','42','43','44','45']},
+  {id:2,name:'Adidas Ultraboost 24',brand:'Adidas',cat:'run',e:'👟',price:4299,old:5999,badge:'hot',rating:4.8,rev:189,desc:'Реактивна амортизація Boost повертає кожен крок. Революція в бігу.',sizes:['38','39','40','41','42','43','44']},
+  {id:3,name:'Asics Gel-Nimbus 26',brand:'Asics',cat:'run',e:'🥾',price:2899,old:null,badge:'new',rating:4.7,rev:98,desc:'Флагманська модель з максимальною амортизацією Gel. Для довгих дистанцій.',sizes:['40','41','42','43','44']},
+  {id:4,name:'Гантелі PowerFit Pro 20 кг',brand:'PowerFit',cat:'gym',e:'🏋️',price:1299,old:1899,badge:'sale',rating:4.6,rev:156,desc:'Сталевий сердечник, гумове покриття. Набір із двох гантелей по 10 кг.',sizes:['Комплект']},
+  {id:5,name:'Штанга Олімпійська 120 кг',brand:'IronMax',cat:'gym',e:'⚙️',price:8990,old:11990,badge:'sale',rating:4.9,rev:67,desc:'Олімпійська штанга з дисками. Діаметр грифа 28 мм. Для серйозних тренувань.',sizes:['120 кг']},
+  {id:6,name:'Килимок для йоги 6 мм',brand:'Yoga Pro',cat:'gym',e:'🧘',price:599,old:899,badge:'hot',rating:4.5,rev:412,desc:'Нековзкий TPE-килимок. 183×61 см, товщина 6 мм. В комплекті сумка.',sizes:['183×61 см']},
+  {id:7,name:'М\'яч футбольний Pro FIFA',brand:'Nike',cat:'ball',e:'⚽',price:749,old:999,badge:'sale',rating:4.8,rev:203,desc:'Сертифікований FIFA. Синтетична шкіра, бутилова камера. Розмір 5.',sizes:['Розмір 5']},
+  {id:8,name:'М\'яч баскетбольний NBA',brand:'Spalding',cat:'ball',e:'🏀',price:999,old:null,badge:'new',rating:4.7,rev:88,desc:'Офіційний м\'яч NBA. Мікрофіброва шкіра, підвищений контроль.',sizes:['Розмір 7']},
+  {id:9,name:'М\'яч волейбольний V200W',brand:'Mikasa',cat:'ball',e:'🏐',price:649,old:799,badge:'sale',rating:4.6,rev:134,desc:'Офіційний м\'яч FIVB. Синтетична шкіра, зменшений опір повітрю.',sizes:['Стандарт']},
+  {id:10,name:'Окуляри Speedo Biofuse 2.0',brand:'Speedo',cat:'swim',e:'🥽',price:349,old:499,badge:'sale',rating:4.8,rev:276,desc:'Лінзи з антизапотіванням, UV-захист. Ергономічна форма для тривалих заплавів.',sizes:['Universal']},
+  {id:11,name:'Купальник Speedo Endurance',brand:'Speedo',cat:'swim',e:'🩱',price:899,old:null,badge:'new',rating:4.5,rev:91,desc:'Тканина Endurance+ стійка до хлору на 100%. XS, S, M, L, XL.',sizes:['XS','S','M','L','XL']},
+  {id:12,name:'Ласти Arena Powerfin Pro',brand:'Arena',cat:'swim',e:'🏊',price:799,old:1199,badge:'hot',rating:4.6,rev:77,desc:'Короткі тренувальні ласти для розвитку техніки. Натуральний гумовий матеріал.',sizes:['S','M','L','XL']},
+  {id:13,name:'Велошолом Bell Super DH',brand:'Bell',cat:'cycling',e:'🪖',price:1999,old:2799,badge:'sale',rating:4.9,rev:143,desc:'Сертифікат MIPS. 20 вентиляційних отворів. Вага всього 340 г.',sizes:['S','M','L']},
+  {id:14,name:'Велоперчатки Giro DND',brand:'Giro',cat:'cycling',e:'🧤',price:449,old:649,badge:'sale',rating:4.7,rev:88,desc:'Зносостійка тканина, силіконові вставки. Швидка система зняття.',sizes:['S','M','L','XL']},
+  {id:15,name:'Ракетка Wilson Clash 100',brand:'Wilson',cat:'tennis',e:'🎾',price:3999,old:5499,badge:'hot',rating:4.9,rev:167,desc:'Карбонова рамка FreeFlex. Ідеальний баланс між потужністю і контролем.',sizes:['L2','L3','L4']},
+  {id:16,name:'Кросівки UA HOVR Phantom',brand:'Under Armour',cat:'run',e:'👟',price:2799,old:3999,badge:'new',rating:4.7,rev:112,desc:'Технологія HOVR нульової гравітації. Підключення до MapMyRun.',sizes:['40','41','42','43','44','45']},
+  {id:17,name:'Пояс для присідань IronMax',brand:'IronMax',cat:'gym',e:'🥋',price:499,old:799,badge:'sale',rating:4.6,rev:98,desc:'Натуральна шкіра, ширина 10 см. Захист попереку при важких вправах.',sizes:['S','M','L','XL']},
+  {id:18,name:'Форма футбольна Adidas Pro',brand:'Adidas',cat:'ball',e:'👕',price:1299,old:null,badge:'new',rating:4.8,rev:55,desc:'Технологія AEROREADY поглинає вологу. Комплект футболка + шорти.',sizes:['XS','S','M','L','XL','XXL']},
+];
+
+let cart={};
+let wish=new Set();
+let catCurrent='all';
+let lastPage='home';
+
+function savePct(p,o){return Math.round((1-p/o)*100)}
+function stars(r){return '★'.repeat(Math.floor(r))+(r%1>=0.5?'☆':'')}
+function fmtPrice(p){return p.toLocaleString('uk-UA')+' ₴'}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.display='block';
+  clearTimeout(t._t);t._t=setTimeout(()=>{t.style.display='none'},2200);
+}
+
+function badgeHtml(b){
+  if(!b)return '';
+  const map={sale:['bdg-sale','SALE'],new:['bdg-new','NEW'],hot:['bdg-hot','🔥 HOT']};
+  const [cls,txt]=map[b]||[];
+  return `<span class="bdg ${cls}">${txt}</span>`;
+}
+function cardHtml(p){
+  const save=p.old?savePct(p.price,p.old):0;
+  const inCart=cart[p.id]>0;
+  const inWish=wish.has(p.id);
+  return `<div class="pcard">
+    <div class="pimg" onclick="openProd(${p.id})">
+      <span class="ico">${p.e}</span>
+      ${badgeHtml(p.badge)}
+      <div class="wbtn${inWish?' on':''}" onclick="event.stopPropagation();toggleWish(${p.id},this)" title="Вибране">${inWish?'♥':'♡'}</div>
+    </div>
+    <div class="pinfo">
+      <div class="pbrand">${p.brand}</div>
+      <div class="pname" onclick="openProd(${p.id})" style="cursor:pointer">${p.name}</div>
+      <div class="prat"><span class="stars">${stars(p.rating)}</span><span class="rcnt">(${p.rev})</span></div>
+      <div class="pprice">
+        <span class="pcur">${fmtPrice(p.price)}</span>
+        ${p.old?`<span class="pold">${fmtPrice(p.old)}</span><span class="psave">-${save}%</span>`:''}
+      </div>
+      <button class="acbtn${inCart?' done':''}" id="acbtn-${p.id}" onclick="addToCartById(${p.id},'acbtn-${p.id}')">
+        ${inCart?'✓ В кошику':'+ В кошик'}
+      </button>
+    </div>
+  </div>`;
+}
+function renderGrid(id,items){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.innerHTML=items.length?items.map(cardHtml).join(''):'<div class="no-res" style="grid-column:1/-1"><p>Товарів не знайдено</p></div>';
+}
+
+// HOME
+let homeCat='all';
+function homeFilter(cat,el){
+  homeCat=cat;
+  document.querySelectorAll('#home-tabs .tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  const items=cat==='all'?PRODS.slice(0,8):PRODS.filter(p=>p.cat===cat);
+  renderGrid('home-grid',items.slice(0,8));
+}
+
+// CATALOG
+let catCat='all';
+function catFilter(cat,el){
+  catCat=cat;
+  document.querySelectorAll('#cat-tabs .tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  renderCatalog();
+}
+function renderCatalog(){
+  let items=catCat==='all'?[...PRODS]:PRODS.filter(p=>p.cat===catCat);
+  const sort=document.getElementById('cat-sort').value;
+  if(sort==='price-asc')items.sort((a,b)=>a.price-b.price);
+  else if(sort==='price-desc')items.sort((a,b)=>b.price-a.price);
+  else if(sort==='rating')items.sort((a,b)=>b.rating-a.rating);
+  else if(sort==='sale')items=items.filter(p=>p.old);
+  renderGrid('cat-grid',items);
+}
+
+// SALE
+function renderSale(){
+  const items=PRODS.filter(p=>p.old);
+  renderGrid('sale-grid',items);
+  const el=document.getElementById('sale-count');
+  if(el)el.textContent=items.length+' акційних товарів';
+}
+
+// WISHLIST
+function toggleWish(id,btn){
+  if(wish.has(id)){wish.delete(id);btn.innerHTML='♡';btn.classList.remove('on');toast('Видалено з вибраного');}
+  else{wish.add(id);btn.innerHTML='♥';btn.classList.add('on');toast('Додано до вибраного ♥');}
+  if(document.getElementById('page-wishlist').classList.contains('on'))renderWish();
+}
+function renderWish(){
+  const items=PRODS.filter(p=>wish.has(p.id));
+  const g=document.getElementById('wish-grid');
+  const e=document.getElementById('wish-empty');
+  if(!items.length){g.innerHTML='';e.style.display='block';}
+  else{e.style.display='none';renderGrid('wish-grid',items);}
+}
+function clearWishlist(){
+  wish.clear();renderWish();toast('Вибране очищено');
+}
+
+// SEARCH
+let searchT;
+function doSearch(val){
+  clearTimeout(searchT);
+  if(!val.trim()){if(document.getElementById('page-search').classList.contains('on')){goTo(lastPage);setNavByName(lastPage);}return;}
+  searchT=setTimeout(()=>{
+    const q=val.toLowerCase();
+    const res=PRODS.filter(p=>p.name.toLowerCase().includes(q)||p.brand.toLowerCase().includes(q)||p.cat.includes(q));
+    document.getElementById('srch-lbl').textContent=`"${val}" — знайдено: ${res.length} товарів`;
+    const g=document.getElementById('srch-grid');const e=document.getElementById('srch-empty');
+    if(!res.length){g.innerHTML='';e.style.display='block';}
+    else{e.style.display='none';renderGrid('srch-grid',res);}
+    ['home','catalog','sale','wishlist','about'].forEach(n=>{
+      const p=document.getElementById('page-'+n);
+      if(p&&p.classList.contains('on'))lastPage=n;
+    });
+    goTo('search');
+    document.querySelectorAll('.nl').forEach(l=>l.classList.remove('on'));
+  },280);
+}
+function clearSearch(){
+  document.getElementById('srch').value='';
+  goTo(lastPage);setNavByName(lastPage);
+}
+
+// PRODUCT MODAL
+function openProd(id){
+  const p=PRODS.find(x=>x.id===id);if(!p)return;
+  const save=p.old?savePct(p.price,p.old):0;
+  const inCart=cart[p.id]>0;
+  document.getElementById('ppanel').innerHTML=`
+    <button class="xbtn" style="position:absolute;top:16px;right:16px" onclick="closeProd()">✕</button>
+    <div style="display:flex;gap:24px;flex-wrap:wrap">
+      <div style="flex:0 0 auto;width:200px;background:var(--gray);border-radius:14px;height:200px;display:flex;align-items:center;justify-content:center;font-size:90px">${p.e}</div>
+      <div style="flex:1;min-width:220px">
+        <div style="font-size:10px;font-weight:700;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">${p.brand}</div>
+        <div style="font-size:20px;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.3">${p.name}</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:12px">
+          <span style="color:var(--yellow);font-size:13px">${stars(p.rating)}</span>
+          <span style="font-size:12px;color:var(--muted)">(${p.rev} відгуків)</span>
+          ${badgeHtml(p.badge)}
+        </div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px">${p.desc}</p>
+        <div style="margin-bottom:14px">
+          <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Розмір</div>
+          <div class="sizes" id="mod-sizes">
+            ${p.sizes.map((s,i)=>`<div class="sz${i===0?' on':''}" onclick="this.closest('#mod-sizes')?.querySelectorAll('.sz').forEach(x=>x.classList.remove('on'));this.classList.add('on')">${s}</div>`).join('')}
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:#fff">${fmtPrice(p.price)}</span>
+          ${p.old?`<span style="font-size:14px;color:var(--muted);text-decoration:line-through">${fmtPrice(p.old)}</span><span style="font-size:12px;color:var(--green);font-weight:700">-${save}%</span>`:''}
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn-r" style="flex:1" onclick="addToCartFromMod(${p.id})">${inCart?'✓ В кошику':'🛒 Додати в кошик'}</button>
+          <button class="btn-g" onclick="toggleWishFromMod(${p.id})">${wish.has(p.id)?'♥ Вибране':'♡ Вибране'}</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('pmod').classList.add('on');
+}
+function closeProd(){document.getElementById('pmod').classList.remove('on')}
+function addToCartFromMod(id){addToCartById(id,null);closeProd();}
+function toggleWishFromMod(id){
+  const btn=document.querySelector('#ppanel .btn-g');
+  if(wish.has(id)){wish.delete(id);if(btn)btn.textContent='♡ Вибране';toast('Видалено з вибраного');}
+  else{wish.add(id);if(btn)btn.textContent='♥ Вибране';toast('Додано до вибраного ♥');}
+}
+
+// CART
+function addToCartById(id,btnId){
+  cart[id]=(cart[id]||0)+1;
+  updateCartCount();
+  if(btnId){
+    const b=document.getElementById(btnId);
+    if(b){b.className=(b.className.includes('addFromDeal')?'addFromDeal done':'acbtn done');b.textContent='✓ В кошику';}
+  }
+  // update all instances
+  document.querySelectorAll('#acbtn-'+id).forEach(b=>{b.className='acbtn done';b.textContent='✓ В кошику';});
+  toast('Додано до кошика 🛒');
+  renderCartBody();
+}
+function updateCartCount(){
+  const n=Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cc').textContent=n;
+}
+function changeQty(id,d){
+  cart[id]=(cart[id]||0)+d;
+  if(cart[id]<=0){delete cart[id];resetBtn(id);}
+  updateCartCount();renderCartBody();
+}
+function resetBtn(id){
+  document.querySelectorAll('#acbtn-'+id).forEach(b=>{b.className='acbtn';b.innerHTML='+ В кошик';});
+}
+function openCart(){document.getElementById('cov').classList.add('on');renderCartBody();}
+function closeCart(){document.getElementById('cov').classList.remove('on');}
+function renderCartBody(){
+  const body=document.getElementById('cart-body');
+  const ids=Object.keys(cart).map(Number).filter(id=>cart[id]>0);
+  if(!ids.length){
+    body.innerHTML=`<div class="cempty"><div style="font-size:52px;margin-bottom:14px">🛒</div><p>Кошик порожній!<br>Додай щось класне.</p></div>`;
+    return;
+  }
+  const total=ids.reduce((s,id)=>{const p=PRODS.find(x=>x.id===id);return s+(p?p.price*cart[id]:0);},0);
+  const html=ids.map(id=>{
+    const p=PRODS.find(x=>x.id===id);if(!p)return'';
+    return `<div class="citem">
+      <div class="ciimg">${p.e}</div>
+      <div class="cii">
+        <div class="cin">${p.name}</div>
+        <div class="cib">${p.brand}</div>
+        <div class="cirow">
+          <div class="qc">
+            <button class="qbtn" onclick="changeQty(${id},-1)">−</button>
+            <span class="qn">${cart[id]}</span>
+            <button class="qbtn" onclick="changeQty(${id},1)">+</button>
+          </div>
+          <div class="cip">${fmtPrice(p.price*cart[id])}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  body.innerHTML=`${html}
+  <div class="cfoot">
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <input class="cinp" id="coup" placeholder="Промокод (напр. APEX50)">
+      <button class="capply" onclick="applyCoupon()">Застосувати</button>
+    </div>
+    <div id="coup-msg"></div>
+    <div style="background:var(--gray);border-radius:10px;padding:14px;margin-top:8px">
+      <div class="ctrow"><span class="ctlbl">Кількість:</span><span style="color:#fff;font-weight:600">${ids.length} поз.</span></div>
+      <div class="ctrow"><span class="ctlbl">Доставка:</span><span style="color:var(--green);font-weight:600">Безкоштовно</span></div>
+      <div style="border-top:1px solid var(--border);margin:8px 0"></div>
+      <div class="ctrow"><span class="ctlbl">Разом:</span><span class="ctval">${fmtPrice(total)}</span></div>
+    </div>
+    <button class="chkbtn" onclick="openCheckout()">Оформити замовлення →</button>
+  </div>`;
+}
+
+function applyCoupon(){
+  const v=document.getElementById('coup').value.trim().toUpperCase();
+  const m=document.getElementById('coup-msg');
+  if(v==='APEX50'){m.innerHTML='<div class="cmsg ok">✓ Промокод застосовано! Знижка -10%</div>';}
+  else if(!v){m.innerHTML='<div class="cmsg err">Введіть промокод</div>';}
+  else{m.innerHTML='<div class="cmsg err">✗ Невірний промокод. Спробуй APEX50</div>';}
+}
+
+function openCheckout(){
+  const ids=Object.keys(cart).map(Number).filter(id=>cart[id]>0);
+  if(!ids.length){toast('Кошик порожній!');return;}
+  const total=ids.reduce((s,id)=>{const p=PRODS.find(x=>x.id===id);return s+(p?p.price*cart[id]:0);},0);
+  document.getElementById('opanel').innerHTML=`
+    <div style="font-size:52px;margin-bottom:16px">📦</div>
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;margin-bottom:8px">ОФОРМЛЕННЯ ЗАМОВЛЕННЯ</div>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:24px">Заповни дані для доставки</p>
+    <div style="display:flex;flex-direction:column;gap:10px;text-align:left;margin-bottom:20px">
+      <input class="cinp" placeholder="Ім'я та прізвище *" id="o-name" style="width:100%">
+      <input class="cinp" placeholder="Номер телефону * (0XX XXX XX XX)" id="o-tel" style="width:100%">
+      <input class="cinp" placeholder="Email для підтвердження" id="o-email" style="width:100%">
+      <input class="cinp" placeholder="Місто та відділення Нової Пошти *" id="o-addr" style="width:100%">
+      <select id="o-pay" style="background:var(--gray);border:1px solid var(--border);border-radius:7px;color:#fff;padding:9px 12px;font-family:'Barlow',sans-serif;font-size:13px;outline:none;width:100%">
+        <option>Оплата при отриманні</option>
+        <option>Карткою онлайн</option>
+        <option>Google Pay / Apple Pay</option>
+      </select>
+    </div>
+    <div style="background:var(--gray);border-radius:10px;padding:14px;margin-bottom:20px;text-align:left">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:4px">Сума замовлення:</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900">${fmtPrice(total)}</div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-g" style="flex:1" onclick="closeOrder()">← Назад</button>
+      <button class="btn-r" style="flex:2" onclick="submitOrder()">Підтвердити замовлення</button>
+    </div>`;
+  document.getElementById('omod').classList.add('on');
+}
+function closeOrder(){document.getElementById('omod').classList.remove('on');}
+function submitOrder(){
+  const name=document.getElementById('o-name').value.trim();
+  const tel=document.getElementById('o-tel').value.trim();
+  const addr=document.getElementById('o-addr').value.trim();
+  if(!name||!tel||!addr){toast('Заповни обов\'язкові поля!');return;}
+  document.getElementById('opanel').innerHTML=`
+    <div style="font-size:64px;margin-bottom:16px">🎉</div>
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;color:var(--green);margin-bottom:12px">ЗАМОВЛЕННЯ ПРИЙНЯТО!</div>
+    <p style="color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:8px">Дякуємо, <strong style="color:#fff">${name}</strong>!<br>Наш менеджер зателефонує на <strong style="color:#fff">${tel}</strong> протягом 30 хвилин.</p>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:24px">Доставка: ${addr}</p>
+    <button class="btn-r" onclick="closeOrder();cart={};updateCartCount();renderCartBody();closeCart()">Чудово! Продовжити покупки</button>`;
+}
+
+// PAGES
+function goTo(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  const p=document.getElementById('page-'+name);
+  if(p){p.classList.add('on');}
+  if(name==='wishlist')renderWish();
+  if(name==='search'){}
+  window.scrollTo&&window.scrollTo({top:0,behavior:'smooth'});
+}
+function setNav(el){
+  document.querySelectorAll('.nl').forEach(l=>l.classList.remove('on'));
+  el.classList.add('on');
+}
+function setNavByName(name){
+  document.querySelectorAll('.nl').forEach(l=>{
+    l.classList.toggle('on',l.dataset.page===name);
+  });
+}
+
+// TIMER
+let sec=8*3600+42*60+17;
+setInterval(()=>{
+  sec=Math.max(0,sec-1);
+  const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
+  const th=document.getElementById('th'),tm=document.getElementById('tm'),ts=document.getElementById('ts');
+  if(th)th.textContent=String(h).padStart(2,'0');
+  if(tm)tm.textContent=String(m).padStart(2,'0');
+  if(ts)ts.textContent=String(s).padStart(2,'0');
+},1000);
+
+// INIT
+renderGrid('home-grid',PRODS.slice(0,8));
+renderCatalog();
+renderSale();
+</script>
